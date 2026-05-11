@@ -1,0 +1,61 @@
+type Timestamp = int;
+type ScanRecord = 
+ record {
+   confidence: nat;
+   diseaseName: text;
+   id: Id;
+   isHealthy: bool;
+   timestamp: Timestamp;
+ };
+type Id = nat;
+type FarmerProfile = 
+ record {
+   cropType: text;
+   language: text;
+   name: text;
+   notifications: bool;
+   village: text;
+ };
+type DiseasePrediction = 
+ record {
+   confidence: nat;
+   diseaseInfo: text;
+   diseaseName: text;
+   isHealthy: bool;
+   preventionTips: vec text;
+ };
+type CropRecommendation = 
+ record {
+   cropName: text;
+   emoji: text;
+   practices: vec text;
+   reason: text;
+   suitabilityScore: nat;
+ };
+type CropParams = 
+ record {
+   rainfall: text;
+   season: text;
+   soilType: text;
+   tempRange: text;
+   waterAvailable: bool;
+ };
+type CropHistoryRecord = 
+ record {
+   crops: vec text;
+   id: Id;
+   season: text;
+   soilType: text;
+   timestamp: Timestamp;
+ };
+service : {
+  analyzePlantDisease: (imageDescription: text) -> (DiseasePrediction);
+  getCropHistory: () -> (vec CropHistoryRecord) query;
+  getProfile: () -> (opt FarmerProfile) query;
+  getScanHistory: () -> (vec ScanRecord) query;
+  recommendCrop: (params: CropParams) -> (vec CropRecommendation);
+  saveCropHistory: (params: CropParams, results: vec CropRecommendation,
+   timestamp: Timestamp) -> ();
+  saveProfile: (profile: FarmerProfile) -> ();
+  saveScanHistory: (result: DiseasePrediction, timestamp: Timestamp) -> ();
+}

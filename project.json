@@ -1,0 +1,26 @@
+{
+  "overview": "Pro Farmer AI is a smart agriculture assistant prototype that helps farmers reduce crop losses and improve productivity using AI technology. It features simulated plant disease detection from leaf images and a crop recommendation system based on soil, season, and environmental conditions.",
+  "features": [
+    "Plant Disease Detection with simulated AI analysis and prevention tips",
+    "Crop Recommendation System with soil and season-based suggestions",
+    "Modern mobile-first dashboard with green agricultural theme",
+    "Splash screen, welcome/login flow, and language toggle (English/Hindi)",
+    "Coming Soon cards for future AI modules (animal health, weather alerts, irrigation)",
+    "Reports with scan and recommendation history",
+    "Farmer profile management with editable fields",
+    "AI workflow visualization showing step-by-step processing",
+    "Bottom navigation with persistent routing across all screens"
+  ],
+  "category": "agriculture-ai-tools",
+  "tags": [
+    "agriculture",
+    "ai",
+    "farming",
+    "plant-disease",
+    "crop-recommendation",
+    "mobile",
+    "prototype",
+    "smart-farming"
+  ],
+  "last_updated": "2026-05-11T06:49:01.272Z"
+}

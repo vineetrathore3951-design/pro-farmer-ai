@@ -1,0 +1,46 @@
+// Version: 1.0.0
+type CropHistoryRecord__756273749 =
+  {
+    crops : [Text];
+    id : Id__389469852;
+    season : Text;
+    soilType : Text;
+    timestamp : Timestamp__301639476
+  };
+type FarmerProfile__346286915 =
+  {
+    cropType : Text;
+    language : Text;
+    name : Text;
+    notifications : Bool;
+    village : Text
+  };
+type Id__389469852 = Nat;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type ScanRecord__623015074 =
+  {
+    confidence : Nat;
+    diseaseName : Text;
+    id : Id__389469852;
+    isHealthy : Bool;
+    timestamp : Timestamp__301639476
+  };
+type Timestamp__301639476 = Int;
+actor {
+  stable cropCounter : {var value : Nat};
+  stable cropHistory :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?CropHistoryRecord__756273749]];
+      var elementIndex : Nat__490723111
+    };
+  stable profileState : {var profile : ?FarmerProfile__346286915};
+  stable scanCounter : {var value : Nat};
+  stable scanHistory :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ScanRecord__623015074]];
+      var elementIndex : Nat__490723111
+    }
+};
